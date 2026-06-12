@@ -1,0 +1,53 @@
+[versions]
+androidGradlePlugin      = "9.0.1"
+googleServices           = "4.4.2"
+androidxCore             = "1.16.0"
+androidxAppCompat        = "1.7.0"
+androidxActivity         = "1.10.1"
+androidxFragment         = "1.8.8"
+androidxLifecycle        = "2.9.1"
+androidxNavigation       = "2.9.0"
+androidxConstraintLayout = "2.2.1"
+androidxRecyclerView     = "1.4.0"
+androidxCardView         = "1.0.0"
+androidxSwipeRefresh     = "1.1.0"
+material                 = "1.12.0"
+firebaseBom              = "33.15.0"
+glide                    = "4.16.0"
+lottie                   = "6.6.6"
+junit                    = "4.13.2"
+androidxTestExt          = "1.2.1"
+androidxTestEspresso     = "3.6.1"
+desugar                  = "2.1.5"
+androidxBiometric        = "1.1.0"
+
+[libraries]
+androidx-core            = { module = "androidx.core:core",                         version.ref = "androidxCore" }
+androidx-appcompat       = { module = "androidx.appcompat:appcompat",               version.ref = "androidxAppCompat" }
+androidx-activity        = { module = "androidx.activity:activity",                 version.ref = "androidxActivity" }
+androidx-fragment        = { module = "androidx.fragment:fragment",                 version.ref = "androidxFragment" }
+androidx-lifecycle-vm    = { module = "androidx.lifecycle:lifecycle-viewmodel",     version.ref = "androidxLifecycle" }
+androidx-lifecycle-lv    = { module = "androidx.lifecycle:lifecycle-livedata",      version.ref = "androidxLifecycle" }
+androidx-nav-fragment    = { module = "androidx.navigation:navigation-fragment",    version.ref = "androidxNavigation" }
+androidx-nav-ui          = { module = "androidx.navigation:navigation-ui",          version.ref = "androidxNavigation" }
+androidx-constraintlayout= { module = "androidx.constraintlayout:constraintlayout", version.ref = "androidxConstraintLayout" }
+androidx-recyclerview    = { module = "androidx.recyclerview:recyclerview",         version.ref = "androidxRecyclerView" }
+androidx-cardview        = { module = "androidx.cardview:cardview",                 version.ref = "androidxCardView" }
+androidx-swiperefresh    = { module = "androidx.swiperefreshlayout:swiperefreshlayout", version.ref = "androidxSwipeRefresh" }
+material                 = { module = "com.google.android.material:material",       version.ref = "material" }
+firebase-bom             = { module = "com.google.firebase:firebase-bom",           version.ref = "firebaseBom" }
+firebase-auth            = { module = "com.google.firebase:firebase-auth" }
+firebase-firestore       = { module = "com.google.firebase:firebase-firestore" }
+firebase-storage         = { module = "com.google.firebase:firebase-storage" }
+glide                    = { module = "com.github.bumptech.glide:glide",            version.ref = "glide" }
+lottie                   = { module = "com.airbnb.android:lottie",                 version.ref = "lottie" }
+desugar-jdk-libs         = { module = "com.android.tools:desugar_jdk_libs",         version.ref = "desugar" }
+junit                    = { module = "junit:junit",                                version.ref = "junit" }
+androidx-test-ext-junit  = { module = "androidx.test.ext:junit",                   version.ref = "androidxTestExt" }
+androidx-test-espresso   = { module = "androidx.test.espresso:espresso-core",      version.ref = "androidxTestEspresso" }
+androidx-biometric       = { module = "androidx.biometric:biometric",               version.ref = "androidxBiometric" }
+
+
+[plugins]
+android-application      = { id = "com.android.application", version.ref = "androidGradlePlugin" }
+google-services          = { id = "com.google.gms.google-services",                version.ref = "googleServices" }

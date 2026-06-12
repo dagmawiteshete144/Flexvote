@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ፍሌክስ ቮት</string>
+    <string name="app_tagline">የኢትዮጵያ የሞባይል ምርጫ ሥርዓት</string>
+
+    <!-- Auth -->
+    <string name="login">ግባ</string>
+    <string name="logout">ውጣ</string>
+    <string name="register">ተመዝገብ</string>
+    <string name="full_name">ሙሉ ስም</string>
+    <string name="national_id">ብሔራዊ መታወቂያ</string>
+    <string name="phone_number">ስልክ ቁጥር</string>
+    <string name="email">ኢሜይል</string>
+    <string name="password">የይለፍ ቃል</string>
+    <string name="confirm_password">የይለፍ ቃል ያረጋግጡ</string>
+    <string name="select_region">ክልል ይምረጡ</string>
+    <string name="already_have_account">ቀድሞውኑ መለያ አለዎት? ይግቡ</string>
+    <string name="dont_have_account">መለያ የለዎትም? ይመዝገቡ</string>
+    <string name="forgot_password">የይለፍ ቃል ረስተዋል?</string>
+
+    <!-- Home -->
+    <string name="welcome">እንኳን ደህና መጡ</string>
+    <string name="home">ዋና ገጽ</string>
+    <string name="candidates">ዕጩዎች</string>
+    <string name="parties">የፖለቲካ ፓርቲዎች</string>
+    <string name="vote_now">አሁን ይምረጡ</string>
+    <string name="results">ውጤቶች</string>
+    <string name="profile">መገለጫ</string>
+    <string name="dashboard">ዳሽቦርድ</string>
+    <string name="approvals">የመራጮች ማረጋገጫ</string>
+
+    <!-- Voting -->
+    <string name="active_elections">ንቁ ምርጫዎች</string>
+    <string name="election_schedule">የምርጫ መርሃ ግብር</string>
+    <string name="announcements">ማስታወቂያዎች</string>
+    <string name="cast_vote">ድምጽዎን ይስጡ</string>
+    <string name="confirm_vote">ድምጽን ያረጋግጡ</string>
+    <string name="vote_cast_success">ድምጽዎ በተሳካ ሁኔታ ተሰጥቷል!</string>
+    <string name="already_voted">በዚህ ምርጫ ላይ ድምጽ ሰጥተዋል።</string>
+    <string name="select_candidate">ዕጩ ይምረጡ</string>
+
+    <!-- Status -->
+    <string name="status_pending">በሂደት ላይ</string>
+    <string name="status_approved">የጸደቀ</string>
+    <string name="status_rejected">ውድቅ የተደረገ</string>
+    <string name="approve">አጽድቅ</string>
+    <string name="reject">ውድቅ አድርግ</string>
+
+    <!-- Admin -->
+    <string name="add_candidate">ዕጩ ጨምር</string>
+    <string name="add_party">ፓርቲ ጨምር</string>
+    <string name="create_election">ምርጫ ፍጠር</string>
+    <string name="manage_voters">መራጮችን ያስተዳድሩ</string>
+    <string name="generate_report">ሪፖርት አውጣ</string>
+    <string name="publish_results">ውጤት አሳይ</string>
+
+    <!-- Regions -->
+    <string-array name="ethiopian_regions">
+        <item>አዲስ አበባ</item>
+        <item>ኦሮሚያ</item>
+        <item>አማራ</item>
+        <item>ትግራይ</item>
+        <item>ሲዳማ</item>
+        <item>አፋር</item>
+        <item>ሶማሌ</item>
+        <item>ቤንሻንጉል ጉሙዝ</item>
+        <item>ጋምቤላ</item>
+        <item>ሐረሪ</item>
+    </string-array>
+
+    <!-- General -->
+    <string name="loading">በመጫን ላይ…</string>
+    <string name="error_generic">ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።</string>
+    <string name="retry">እንደገና ሞክር</string>
+    <string name="cancel">ሰርዝ</string>
+    <string name="save">አስቀምጥ</string>
+    <string name="delete">ሰርዝ</string>
+    <string name="edit">አድስ</string>
+    <string name="upload_photo">ፎቶ ይጫኑ</string>
+    <string name="no_data">ምንም መረጃ የለም</string>
+    <string name="total_votes">ጠቅላላ ድምጽ</string>
+    <string name="vote_percentage">የድምጽ መቶኛ</string>
+</resources>

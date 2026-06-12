@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Outer Glow / Background Ring -->
+    <path
+        android:fillColor="#16D4AC0D"
+        android:pathData="M54,14 A40,40 0 1 0 54,94 A40,40 0 1 0 54,14 Z" />
+        
+    <!-- Golden Shield Frame -->
+    <path
+        android:strokeColor="#D4AC0D"
+        android:strokeWidth="3.5"
+        android:fillColor="#00000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M54,20 C64,20 78,25 78,25 C78,25 78,55 54,88 C30,55 30,25 30,25 C30,25 44,20 54,20 Z" />
+
+    <!-- Golden Ballot Box Slot at top of shield -->
+    <path
+        android:fillColor="#F4D03F"
+        android:pathData="M44,35 h20 v3 h-20 z" />
+
+    <!-- A pristine Checkmark in gold in the center -->
+    <path
+        android:strokeColor="#F4D03F"
+        android:strokeWidth="4.5"
+        android:fillColor="#00000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M42,50 L50,58 L66,42" />
+
+    <!-- Star decorations -->
+    <path
+        android:fillColor="#D4AC0D"
+        android:pathData="M54,66 L55,68 L57,68.5 L55,69 L54,71 L53,69 L51,68.5 L53,68 Z" />
+</vector>

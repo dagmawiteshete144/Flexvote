@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Flex Vote</string>
+    <string name="app_tagline">Ethiopian Mobile Voting System</string>
+
+    <!-- Auth -->
+    <string name="login">Login</string>
+    <string name="logout">Logout</string>
+    <string name="register">Register</string>
+    <string name="full_name">Full Name</string>
+    <string name="national_id">National ID</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="select_region">Select Region</string>
+    <string name="already_have_account">Already have an account? Login</string>
+    <string name="dont_have_account">Don\'t have an account? Register</string>
+    <string name="forgot_password">Forgot Password?</string>
+
+    <!-- Home -->
+    <string name="welcome">Welcome</string>
+    <string name="home">Home</string>
+    <string name="candidates">Candidates</string>
+    <string name="parties">Political Parties</string>
+    <string name="vote_now">Vote Now</string>
+    <string name="results">Results</string>
+    <string name="profile">Profile</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="approvals">Voter Approvals</string>
+
+    <!-- Voting -->
+    <string name="active_elections">Active Elections</string>
+    <string name="election_schedule">Election Schedule</string>
+    <string name="announcements">Announcements</string>
+    <string name="cast_vote">Cast Your Vote</string>
+    <string name="confirm_vote">Confirm Vote</string>
+    <string name="vote_cast_success">Your vote has been cast successfully!</string>
+    <string name="already_voted">You have already voted in this election.</string>
+    <string name="select_candidate">Select a Candidate</string>
+
+    <!-- Status -->
+    <string name="status_pending">Pending Verification</string>
+    <string name="status_approved">Approved</string>
+    <string name="status_rejected">Rejected</string>
+    <string name="approve">Approve</string>
+    <string name="reject">Reject</string>
+
+    <!-- Admin -->
+    <string name="add_candidate">Add Candidate</string>
+    <string name="add_party">Add Party</string>
+    <string name="create_election">Create Election</string>
+    <string name="manage_voters">Manage Voters</string>
+    <string name="generate_report">Generate Report</string>
+    <string name="publish_results">Publish Results</string>
+
+    <!-- Regions -->
+    <string-array name="ethiopian_regions">
+        <item>Addis Ababa</item>
+        <item>Oromia</item>
+        <item>Amhara</item>
+        <item>Tigray</item>
+        <item>Sidama</item>
+        <item>Afar</item>
+        <item>Somali</item>
+        <item>Benishangul-Gumuz</item>
+        <item>Gambela</item>
+        <item>Harari</item>
+    </string-array>
+
+    <!-- General -->
+    <string name="loading">Loading…</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="retry">Retry</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="upload_photo">Upload Photo</string>
+    <string name="no_data">No data available</string>
+    <string name="total_votes">Total Votes</string>
+    <string name="vote_percentage">Vote Percentage</string>
+</resources>

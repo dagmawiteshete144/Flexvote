@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+  <!-- Blue background disc -->
+  <path
+      android:fillColor="#0F52BA"
+      android:pathData="M60,60m-50,0a50,50 0,1 1,100 0a50,50 0,1 1,-100 0"/>
+  <!-- Central yellow pentagram star -->
+  <path
+      android:fillColor="#FFD700"
+      android:pathData="M60,25 L70,49 L96,49 L75,64 L83,88 L60,73 L37,88 L45,64 L24,49 L50,49 Z"/>
+  <!-- Rays of light -->
+  <path
+      android:strokeColor="#FFD700"
+      android:strokeWidth="2"
+      android:pathData="M60,20 L60,10 M60,100 L60,110 M20,60 L10,60 M100,60 L110,60"/>
+</vector>

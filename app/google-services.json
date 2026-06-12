@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "25698707404",
+    "project_id": "flex-vote",
+    "storage_bucket": "flex-vote.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:25698707404:android:037f498c7ea08509fe9f69",
+        "android_client_info": {
+          "package_name": "com.asamen.felexvote"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBIxH0jpofPBEU7pN0xz3UGVbuM4J7ewHw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

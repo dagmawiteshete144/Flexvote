@@ -1,0 +1,202 @@
+rules_version = '2';
+
+// FlexVote – Firestore Security Rules
+// Roles:   ADMIN | OFFICER | VOTER
+// Statuses: PENDING | APPROVED | REJECTED
+//
+// NOTE: No user-defined helper functions are used here.
+// Firestore's rules parser does not reliably support calling
+// multiple user-defined functions in the same allow condition,
+// so all role/status checks use inline get() calls.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Shorthand for the caller's user document ──────────────────
+    // (used inline throughout the rules below)
+    // get(/databases/$(database)/documents/users/$(request.auth.uid))
+
+
+    // ── /users/{userId} ──────────────────────────────────────────
+    // Fields: userId, fullName, nationalId, phone, email,
+    //         regionId, regionName, role, status, createdAt
+    match /users/{userId} {
+
+      // Any authenticated user may read profiles.
+      allow read: if request.auth != null;
+
+      // Self-registration: VOTER or OFFICER role, PENDING status only.
+      allow create: if request.auth != null
+          && request.auth.uid == userId
+          && (request.resource.data.role == 'VOTER' || request.resource.data.role == 'OFFICER')
+          && request.resource.data.status == 'PENDING'
+          && request.resource.data.keys().hasAll([
+               'fullName','nationalId','phone','email',
+               'regionId','regionName','role','status'
+             ]);
+
+      // Admin may create any account (e.g. seed OFFICER/ADMIN).
+      allow create: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN';
+
+      // Owner may update their own profile but cannot change role or status.
+      allow update: if request.auth != null
+          && request.auth.uid == userId
+          && request.resource.data.role   == resource.data.role
+          && request.resource.data.status == resource.data.status;
+
+      // Officer may only change the status field (approve / reject).
+      allow update: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'OFFICER'
+          && request.resource.data.role      == resource.data.role
+          && request.resource.data.fullName  == resource.data.fullName
+          && request.resource.data.email     == resource.data.email
+          && request.resource.data.nationalId == resource.data.nationalId
+          && request.resource.data.status    in ['APPROVED', 'REJECTED', 'PENDING'];
+
+      // Admin has unrestricted update rights.
+      allow update: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN';
+
+      // Only admin may delete user records.
+      allow delete: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN';
+    }
+
+
+    // ── /regions/{regionId} ──────────────────────────────────────
+    match /regions/{regionId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN';
+    }
+
+
+    // ── /political_parties/{partyId} ─────────────────────────────
+    match /political_parties/{partyId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN';
+    }
+
+
+    // ── /elections/{electionId} ──────────────────────────────────
+    // Fields: electionId, electionName, description, startDate,
+    //         endDate, status, resultsPublished, createdAt
+    match /elections/{electionId} {
+      allow read: if request.auth != null;
+
+      // Admin creates elections; must start as UPCOMING, results hidden.
+      allow create: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN'
+          && request.resource.data.status           == 'UPCOMING'
+          && request.resource.data.resultsPublished == false
+          && request.resource.data.keys().hasAll([
+               'electionName','description','startDate','endDate',
+               'status','resultsPublished'
+             ]);
+
+      // Only admin may change election state or publish results.
+      allow update: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN';
+
+      // Admin may delete elections if needed (e.g. cascading deletes)
+      allow delete: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN';
+    }
+
+
+    // ── /candidates/{candidateId} ────────────────────────────────
+    // Fields: candidateId, candidateName, partyId, partyName,
+    //         regionId, regionName, photoUrl, bio, voteCount
+    match /candidates/{candidateId} {
+      allow read: if request.auth != null;
+
+      // Admin creates candidates; voteCount must start at 0.
+      allow create: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN'
+          && request.resource.data.voteCount == 0
+          && request.resource.data.keys().hasAll([
+               'candidateName','partyId','partyName','regionId','regionName'
+             ]);
+
+      // Admin may do a full update (name, bio, photo, etc.).
+      allow update: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN';
+
+      // Approved voters may ONLY increment voteCount by exactly 1;
+      // all other fields must remain unchanged.
+      allow update: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['VOTER', 'ADMIN', 'OFFICER']
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'APPROVED'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['voteCount'])
+          && request.resource.data.voteCount == resource.data.voteCount + 1;
+
+      // Admin may remove a candidate.
+      allow delete: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN';
+    }
+
+
+    // ── /voter_participations/{userId} ───────────────────────────
+    // One document per voter (keyed by UID). Enforces one-vote limit.
+    // Fields: electionId, timestamp
+    match /voter_participations/{userId} {
+
+      // Voters read only their own record; admin and officer read all.
+      allow read: if request.auth != null
+          && request.auth.uid == userId;
+
+      allow read: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN';
+
+      allow read: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'OFFICER';
+
+      // Approved voter creates their own record exactly once.
+      allow create: if request.auth != null
+          && request.auth.uid == userId
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['VOTER', 'ADMIN', 'OFFICER']
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'APPROVED'
+          && request.resource.data.keys().hasAll(['electionId','timestamp'])
+          && request.resource.data.keys().hasOnly(['electionId','timestamp']);
+
+      // Participation records are immutable.
+      allow update: if false;
+
+      // Admin may remove a record in case of a verified error.
+      allow delete: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN';
+    }
+
+
+    // ── /votes/{voteId} ─────────────────────────────────────────
+    // Anonymous ballot – intentionally has NO userId field.
+    // Fields: candidateId, electionId, timestamp
+    match /votes/{voteId} {
+
+      // Only admin and officer may read vote records.
+      allow read: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN';
+
+      allow read: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'OFFICER';
+
+      // Approved voter casts a ballot.
+      // Must contain exactly the three allowed fields and must NOT
+      // contain any personally identifying information.
+      allow create: if request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['VOTER', 'ADMIN', 'OFFICER']
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'APPROVED'
+          && request.resource.data.keys().hasAll(['candidateId','electionId'])
+          && request.resource.data.keys().hasOnly(['candidateId','electionId','timestamp'])
+          && !request.resource.data.keys().hasAny(
+               ['userId','voterId','uid','name','email','phone','nationalId']);
+
+      // Votes are immutable and permanent.
+      allow update: if false;
+      allow delete: if false;
+    }
+
+  }
+}
